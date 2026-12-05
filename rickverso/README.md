@@ -17,16 +17,15 @@ ajustar cuántos personajes mostrar y con qué filtro de estado.
 
 ## Capturas de pantalla
 
-| Personajes | Detalle | Favoritos |
-|---|---|---|
-| ![Lista de personajes](docs/capturas/inicio.png) | ![Detalle de personaje](docs/capturas/detalle.png) | ![Favoritos](docs/capturas/favoritos.png) |
-
-| Cámara / Avatar | Ajustes |
+| Captura 1 | Captura 2 |
 |---|---|
-| ![Cámara](docs/capturas/camara.png) | ![Ajustes](docs/capturas/ajustes.png) |
+| ![Captura 1](docs/capturas/1.jpg) | ![Captura 2](docs/capturas/2.jpg) |
 
-> Las imágenes se cargan desde la carpeta `docs/capturas/` del repo (ver
-> instrucciones abajo para agregarlas).
+| Captura 3 | Captura 4 |
+|---|---|
+| ![Captura 3](docs/capturas/3.jpg) | ![Captura 4](docs/capturas/4.jpg) |
+
+> Las imágenes se cargan desde la carpeta `docs/capturas/` del repo.
 
 ## Tecnologías usadas
 
