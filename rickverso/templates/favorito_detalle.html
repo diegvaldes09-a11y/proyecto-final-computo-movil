@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}{{ p.nombre }} - RickVerso{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('personaje.favoritos') }}" class="btn btn-sm btn-secondary mb-3">&larr; Volver</a>
+
+<div class="tarjeta-detalle">
+    <img src="{{ p.imagen_url }}" alt="{{ p.nombre }}" class="imagen-detalle mb-2">
+    <h4>{{ p.nombre }}</h4>
+    <p><strong>Especie:</strong> {{ p.especie }}</p>
+    <p><strong>Estado:</strong> {{ p.estado }}</p>
+    <p><strong>Género:</strong> {{ p.genero }}</p>
+    <p><strong>Última ubicación:</strong> {{ p.ubicacion }}</p>
+
+    <form method="POST" action="{{ url_for('personaje.quitar_favorito', favorito_id=p.id) }}">
+        <button type="submit" class="btn btn-oscuro w-100">Quitar de favoritos</button>
+    </form>
+</div>
+{% endblock %}

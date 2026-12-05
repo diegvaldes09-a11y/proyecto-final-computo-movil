@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Ajustes - RickVerso{% endblock %}
+
+{% block content %}
+<h5 class="mb-3">⚙ Ajustes</h5>
+
+<form method="POST" action="{{ url_for('ajuste.guardar_ajustes') }}">
+    <label for="cantidad_personajes">Cantidad de personajes a mostrar</label>
+    <input type="number" step="1" min="5" max="50" class="form-control" id="cantidad_personajes"
+           name="cantidad_personajes" value="{{ ajuste.cantidad_personajes }}">
+
+    <label for="estado_preferido">Filtrar por estado</label>
+    <select class="form-control" id="estado_preferido" name="estado_preferido">
+        <option value="todos" {% if ajuste.estado_preferido == "todos" %}selected{% endif %}>Todos</option>
+        <option value="alive" {% if ajuste.estado_preferido == "alive" %}selected{% endif %}>Vivos</option>
+        <option value="dead" {% if ajuste.estado_preferido == "dead" %}selected{% endif %}>Muertos</option>
+        <option value="unknown" {% if ajuste.estado_preferido == "unknown" %}selected{% endif %}>Desconocido</option>
+    </select>
+
+    <button type="submit" class="btn btn-primario w-100">Guardar ajustes</button>
+</form>
+{% endblock %}

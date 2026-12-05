@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Favoritos - RickVerso{% endblock %}
+
+{% block content %}
+<h5 class="mb-3">⭐ Tus personajes favoritos</h5>
+
+{% if favoritos %}
+    {% for p in favoritos %}
+    <a href="{{ url_for('personaje.favorito_detalle', favorito_id=p.id) }}" class="enlace-tarjeta">
+        <div class="tarjeta-gasolinera">
+            <img src="{{ p.imagen_url }}" alt="{{ p.nombre }}" class="imagen-personaje">
+            <div class="info-gasolinera">
+                <strong>{{ p.nombre }}</strong>
+                <div class="texto-secundario">{{ p.especie }} · {{ p.estado }}</div>
+            </div>
+        </div>
+    </a>
+    {% endfor %}
+{% else %}
+    <p class="texto-secundario">Aún no tienes personajes guardados. Entra a "Personajes" y guarda alguno desde su detalle.</p>
+{% endif %}
+{% endblock %}

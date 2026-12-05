@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Personajes - RickVerso{% endblock %}
+
+{% block content %}
+<h5 class="mb-2">Personajes del multiverso</h5>
+<p class="texto-ayuda">Datos traídos en tiempo real desde la API pública de Rick and Morty. Necesitas internet.</p>
+
+<div id="cargando-api" class="cargando-api">
+    <div class="spinner"></div>
+    <p>Abriendo un portal a la API...</p>
+</div>
+
+<div id="error-api" class="alerta-error oculto">
+    <p id="texto-error-api" class="mb-2"></p>
+    <button id="btn-reintentar" class="btn btn-primario w-100">🔄 Reintentar</button>
+</div>
+
+<div id="vista-lista-api"
+     data-cantidad="{{ ajuste.cantidad_personajes }}"
+     data-estado="{{ ajuste.estado_preferido }}">
+    <div id="lista-personajes"></div>
+</div>
+
+<div id="vista-detalle-api" class="oculto">
+    <button id="btn-volver-lista" class="btn btn-sm btn-secondary mb-3">&larr; Volver a la lista</button>
+    <div class="tarjeta-detalle">
+        <img id="detalle-imagen" src="" alt="" class="imagen-detalle mb-2">
+        <h4 id="detalle-nombre"></h4>
+        <p><strong>Especie:</strong> <span id="detalle-especie"></span></p>
+        <p><strong>Estado:</strong> <span id="detalle-estado"></span></p>
+        <p><strong>Género:</strong> <span id="detalle-genero"></span></p>
+        <p><strong>Última ubicación:</strong> <span id="detalle-ubicacion"></span></p>
+        <button id="btn-guardar-favorito" class="btn btn-primario w-100 mt-2">⭐ Guardar en favoritos</button>
+        <p id="mensaje-favorito" class="texto-secundario mt-2"></p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/inicio_api.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Cámara - RickVerso{% endblock %}
+
+{% block content %}
+<h5 class="mb-3">📷 Captúrate en esta dimensión</h5>
+<p class="texto-ayuda">
+    RickVerso pide acceso a tu cámara únicamente para que te tomes una foto dentro de la app;
+    esa foto solo se guarda en tu cuenta de RickVerso. Si prefieres no dar permiso de cámara,
+    puedes subir una foto que ya tengas en tu galería.
+</p>
+
+<div class="tarjeta-camara">
+    <div id="contenedor-preview" class="contenedor-preview">
+        <p id="texto-sin-foto" class="texto-secundario {% if foto %}oculto{% endif %}">Aún no has agregado una foto.</p>
+        <img id="preview-foto" src="{{ foto.imagen_data if foto else '' }}" alt="Foto seleccionada"
+             class="imagen-detalle {% if not foto %}oculto{% endif %}">
+        <video id="video-camara" class="imagen-detalle oculto" autoplay playsinline muted></video>
+    </div>
+
+    <canvas id="lienzo-captura" class="oculto"></canvas>
+
+    <button id="btn-tomar-foto" class="btn btn-primario w-100 mt-3">📷 Tomar foto con la cámara</button>
+    <button id="btn-capturar" class="btn btn-primario w-100 mt-2 oculto">📸 Capturar</button>
+    <button id="btn-cancelar-camara" class="btn btn-oscuro w-100 mt-2 oculto">Cancelar</button>
+
+    <button id="btn-elegir-galeria" class="btn btn-secondary w-100 mt-2">🖼️ Subir desde la galería</button>
+    <input type="file" id="input-galeria" accept="image/*" class="oculto">
+
+    <button id="btn-quitar-foto" class="btn btn-oscuro w-100 mt-2 {% if not foto %}oculto{% endif %}">Quitar foto</button>
+
+    <p id="mensaje-camara" class="texto-secundario mt-2"></p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/camara.js') }}"></script>
+{% endblock %}
